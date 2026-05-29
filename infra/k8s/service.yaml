@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dazzling-naveen-7f9f51935f-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: dazzling-naveen-7f9f51935f
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

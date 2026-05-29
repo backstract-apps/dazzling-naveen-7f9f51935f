@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: dazzling-naveen-7f9f51935f-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-9299c9-coll-50376824ce0941bc8c88a00873781eab/ # e.g. /infallible-naveen-... dazzling-naveen-7f9f51935f/
+  scaleTargetRef:
+    name: dazzling-naveen-7f9f51935f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: dazzling-naveen-7f9f51935f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
